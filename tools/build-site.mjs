@@ -193,7 +193,7 @@ for (const paper of papers) {
   const usePrivateFigures = paper.translation && privateFigureRoot && paper.translation.localFigures !== false;
   if (usePrivateFigures) await cp(privateFigureRoot, path.join(paperOutput, 'files', 'figures'), { recursive: true });
   const analysisBody = stripTitle(paper.analysis);
-  const articleHtml = paper.translation ? renderTranslation(analysisBody, { privateFigures: usePrivateFigures, pdfUrl: paper.translation.pdfUrl, foldedSections: paper.translation.foldedSections }) : marked.parse(analysisBody);
+  const articleHtml = paper.translation ? renderTranslation(analysisBody, { embeddedFigures: usePrivateFigures || paper.translation.embedFigures === true, pdfUrl: paper.translation.pdfUrl, foldedSections: paper.translation.foldedSections }) : marked.parse(analysisBody);
   const paperPath = `papers/${paper.slug}/`;
   const projectLink = paper.projectUrl ? `<p><a href="${escapeHtml(paper.projectUrl)}">作者项目页与演示</a></p>` : '';
   const page = layout({

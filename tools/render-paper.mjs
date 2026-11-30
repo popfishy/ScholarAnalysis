@@ -22,11 +22,11 @@ const markdown = new Marked({extensions: [
   math('inlineMath', 'inline', /^\$(?!\$)((?:\\.|[^$\n])+?)\$(?!\$)/, '$'),
 ]});
 
-export function renderTranslation(source, { privateFigures, pdfUrl, foldedSections }) {
-  // Figure crops are available only in the local preview; the public build links to the source PDF.
+export function renderTranslation(source, { embeddedFigures, pdfUrl, foldedSections }) {
+  // Papers without bundled figure assets link to the corresponding PDF page.
   const resolved = source.replace(/<img src="files\/figures\/original-([\w-]+)\.webp"[^>]*>|!\[[^\]]+\]\(files\/figures\/original-([\w-]+)\.webp\)/g,
     (image, htmlId, markdownId) => {
-      if (privateFigures) return image;
+      if (embeddedFigures) return image;
       const pages = { 1: 1, 2: 4, 3: 7, 4: 7, 5: 8, 6: 9, 7: 9, a1: 18 };
       const page = pages[htmlId || markdownId];
       if (!page) throw new Error(`Unexpected figure: ${htmlId || markdownId}`);
