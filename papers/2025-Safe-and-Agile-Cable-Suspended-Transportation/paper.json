@@ -1,0 +1,43 @@
+{
+  "slug": "2025-Safe-and-Agile-Cable-Suspended-Transportation",
+  "title": "Safe and Agile Transportation of Cable-Suspended Payload via Multiple Aerial Robots",
+  "titleZh": "多飞行机器人协同实现缆绳悬吊载荷的安全敏捷运输",
+  "authors": ["Yongchao Wang", "Junjie Wang", "Xiaobin Zhou", "Tiankai Yang", "Chao Xu", "Fei Gao"],
+  "year": 2026,
+  "venue": "IEEE Transactions on Robotics",
+  "publishedAt": "2026",
+  "doi": "10.1109/TRO.2026.3677010",
+  "status": "正式发表 · 第 42 卷，1804–1823 页",
+  "cover": {"sourceUrl": "https://arxiv.org/html/2501.15272v1/Fig45.png", "alt": "原文图 1：多飞行机器人协同吊运的仿真和实物实验"},
+  "summary": "论文把多机吊运拆成轨迹规划和分布式跟踪。复读时可以沿着平坦性映射、缆绳力约束、时空优化和双环控制依次阅读。",
+  "topics": ["多机器人协同", "缆绳悬吊载荷", "微分平坦性", "轨迹优化", "INDI"],
+  "officialUrl": "https://arxiv.org/abs/2501.15272v1",
+  "rightsNote": "译文和插图沿用 2025 年的 arXiv v1；上方 DOI 指向 2026 年的期刊正式版。",
+  "translation": {
+    "pdfUrl": "https://arxiv.org/pdf/2501.15272v1",
+    "localFigures": false,
+    "foldedSections": {
+      "intro": "研究动机与贡献",
+      "related": "既有运动规划与控制方法",
+      "simulation": "对照结果、性能表与消融",
+      "experiments": "系统配置、参数与多场景测试",
+      "references": "原文引用条目"
+    }
+  },
+  "downloads": [],
+  "videos": [],
+  "readingSections": {
+    "abstract": "摘要",
+    "system": "III 系统概述与预备知识",
+    "planning": "IV 安全敏捷空中运输规划",
+    "flatness": "IV-A 平坦性映射",
+    "cable-force": "IV-F 缆绳力向量约束",
+    "optimization": "V 时空轨迹优化",
+    "constraint-elimination": "V-C 约束消除",
+    "control": "VI 敏捷运输控制方案",
+    "simulation": "VII 基准对比与仿真",
+    "experiments": "VIII 实物实验",
+    "conclusion": "IX 结论",
+    "references": "参考文献"
+  }
+}

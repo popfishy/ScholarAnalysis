@@ -2,11 +2,14 @@ import { cp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
+import { renderTranslation } from './render-paper.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const papersRoot = path.join(root, 'papers');
 const distRoot = path.join(root, 'dist');
 const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
+const privateFigureRoot = process.env.SCHOLAR_PRIVATE_FIGURES;
+const katexDist = path.join(root, 'node_modules', 'katex', 'dist');
 
 const repoFromEnv = process.env.GITHUB_REPOSITORY?.split('/')[1];
 const repo = repoFromEnv || config.repository;
@@ -38,10 +41,19 @@ for (const entry of entries.filter((item) => item.isDirectory())) {
   if (metadata.slug !== entry.name) {
     throw new Error(`paper.json slug mismatch: ${entry.name}`);
   }
-  papers.push({ ...metadata, analysis, paperRoot });
+  const applicationBody = metadata.application
+    ? await readFile(path.join(paperRoot, 'analysis', 'application.zh.md'), 'utf8')
+    : '';
+  papers.push({ ...metadata, analysis, applicationBody, paperRoot });
 }
 
 papers.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
+if (papers.some((paper) => paper.translation)) {
+  const destination = path.join(distRoot, 'assets', 'katex');
+  await mkdir(destination, { recursive: true });
+  await cp(path.join(katexDist, 'katex.min.css'), path.join(destination, 'katex.min.css'));
+  await cp(path.join(katexDist, 'fonts'), path.join(destination, 'fonts'), { recursive: true });
+}
 
 const layout = ({ title, description, body, canonical, extraHead = '' }) => `<!doctype html>
 <html lang="zh-CN">
@@ -72,40 +84,86 @@ const layout = ({ title, description, body, canonical, extraHead = '' }) => `<!d
 </body>
 </html>`;
 
+const years = [...new Set(papers.map((paper) => paper.year).filter(Boolean).map(String))]
+  .sort((a, b) => Number(b) - Number(a));
+
 const cards = papers.map((paper) => `
-  <a class="paper-card" href="${url(`papers/${paper.slug}/`)}">
-    <div>
-      <h3>${escapeHtml(paper.titleZh)}</h3>
+  <li class="catalog-entry" data-catalog-entry data-year="${escapeHtml(paper.year ?? '')}">
+    ${paper.cover ? `<img class="catalog-entry-cover" src="${escapeHtml(privateFigureRoot && paper.cover.privateSrc ? url(`papers/${paper.slug}/files/${paper.cover.privateSrc}`) : (paper.cover.sourceUrl ?? url(`papers/${paper.slug}/files/${paper.cover.src}`)))}" alt="${escapeHtml(paper.cover.alt)}" width="320" height="200" loading="lazy">` : ''}
+    <div class="catalog-entry-main">
+      <h3><a href="${escapeHtml(url(`papers/${paper.slug}/`))}">${escapeHtml(paper.titleZh)}${paper.title ? `
+        <span class="catalog-entry-original" lang="en">${escapeHtml(paper.title)}</span>` : ''}</a></h3>
       <p>${escapeHtml(paper.summary)}</p>
+      ${paper.topics?.length ? `<ul class="catalog-topics" role="list" aria-label="主题">${paper.topics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join('')}</ul>` : ''}
     </div>
-    <div class="paper-meta">${escapeHtml(paper.year)} · ${escapeHtml(paper.venue)}</div>
-  </a>`).join('');
+    <p class="catalog-entry-meta">
+      <span class="catalog-entry-year">${escapeHtml(paper.year ?? '')}年</span>
+      <span>${escapeHtml(paper.venue)}</span>
+      ${paper.status ? `<span>${escapeHtml(paper.status)}</span>` : ''}
+    </p>
+  </li>`).join('');
 
 const home = layout({
   title: `${config.titleZh} · ${config.title}`,
   description: config.description,
   canonical: absoluteUrl(''),
+  extraHead: `<link rel="stylesheet" href="${url('assets/catalog.css')}">
+  <script src="${url('assets/catalog.js')}" defer></script>`,
   body: `
-  <main>
-    <section class="hero">
-      <div class="shell">
-        <h1>${escapeHtml(config.titleZh)}</h1>
-        <p>${escapeHtml(config.description)} 每篇论文都有独立材料目录、中文技术拆解、经授权的材料入口和 GitHub Issue 讨论入口。</p>
-        <a class="button" href="#papers">浏览论文</a>
+  <main class="catalog">
+    <section class="catalog-cover" aria-labelledby="catalog-title">
+      <div class="shell catalog-cover-inner">
+        <div>
+          <h1 id="catalog-title">${escapeHtml(config.titleZh)}</h1>
+          <p>${escapeHtml(config.description)}</p>
+          <a class="catalog-jump" href="#papers">浏览论文 <span aria-hidden="true">↓</span></a>
+        </div>
+        <svg class="catalog-cover-mark" aria-hidden="true" viewBox="0 0 260 170" fill="none">
+          <path d="M1 1h257v168H1zM1 85h257M130 1v168" stroke="currentColor" opacity=".3" stroke-dasharray="3 5"/>
+          <path d="M49 129v23h130V64M64 114v24h130V47M79 17h107l23 23v83H79z" fill="var(--catalog-cover)" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M186 17v23h23M96 40h70M96 50h47" stroke="currentColor" stroke-width="1.5" opacity=".8"/>
+          <path d="M96 108h96M96 108V64M101 98l20-13 17 6 23-21 22 3" stroke="currentColor" stroke-width="1.5"/>
+          <g fill="currentColor"><circle cx="121" cy="85" r="3"/><circle cx="138" cy="91" r="3"/><circle cx="161" cy="70" r="3"/><circle cx="183" cy="73" r="3"/></g>
+        </svg>
       </div>
     </section>
-    <section class="section" id="papers">
-      <div class="shell">
-        <div class="section-head">
-          <h2>论文汇总</h2>
-          <span>${papers.length} 篇</span>
-        </div>
-        ${papers.length ? `<div class="paper-list">${cards}</div>` : '<p class="empty-state">暂无论文笔记。</p>'}
+    <section class="shell catalog-index" id="papers" aria-labelledby="catalog-heading">
+      <div class="catalog-index-head">
+        <h2 id="catalog-heading">论文汇总</h2>
+        <p data-catalog-count role="status" aria-atomic="true">共 ${papers.length} 篇</p>
       </div>
+      ${papers.length ? `<form class="catalog-controls" role="search" aria-label="搜索论文" data-catalog-controls hidden>
+        <div class="catalog-keyword">
+          <label for="catalog-keyword">关键词</label>
+          <input type="search" id="catalog-keyword" data-catalog-keyword placeholder="标题、年份、期刊或会议、主题" autocomplete="off" enterkeyhint="search" name="q">
+        </div>
+        ${years.length > 1 ? `<div class="catalog-year">
+          <label for="catalog-year">出版年份</label>
+          <select id="catalog-year" data-catalog-year name="year">
+            <option value="">所有年份</option>
+            ${years.map((year) => `<option value="${escapeHtml(year)}">${escapeHtml(year)} 年</option>`).join('')}
+          </select>
+        </div>` : ''}
+        <button type="button" data-catalog-reset>清除筛选</button>
+      </form>
+      <ul class="catalog-list" role="list">${cards}</ul>
+      <div class="catalog-empty" data-catalog-empty hidden>
+        <p>没有找到符合条件的论文。可以换个关键词，或清除筛选查看全部论文。</p>
+      </div>` : '<p class="catalog-empty">暂无论文笔记。</p>'}
     </section>
   </main>`,
 });
 await writeFile(path.join(distRoot, 'index.html'), home, 'utf8');
+
+const stripTitle = (markdown) => markdown.replace(/^#\s+.*(?:\r?\n)+/, '');
+const chapterNav = (paper, current) => {
+  if (!paper.application) return '';
+  const overview = url(`papers/${paper.slug}/`);
+  const chapters = [['reading', '01', '论文精读', overview], ['application', '02', '课题应用', `${overview}application/`]];
+  return `<div class="shell"><nav class="chapter-nav" aria-label="笔记章节">${chapters.map(([key, number, label, href]) =>
+    `<a href="${href}"${key === current ? ' aria-current="page"' : ''}><span>${number}</span>${label}</a>`).join('')}</nav></div>`;
+};
+const contents = (sections) => sections ? `<nav class="chapter-contents" aria-label="本页目录"><h2>本页目录</h2><ul>${Object.entries(sections).map(([id, text]) => `<li><a href="#${escapeHtml(id)}">${escapeHtml(text)}</a></li>`).join('')}</ul></nav>` : '';
 
 for (const paper of papers) {
   const paperOutput = path.join(distRoot, 'papers', paper.slug);
@@ -132,43 +190,52 @@ for (const paper of papers) {
     : '<div class="empty-state">论文补充视频没有完整公开再分发许可，因此本站不托管或播放。后续获得授权或官方可嵌入地址后，可直接接入 HTML5 播放器。</div>';
 
   const topics = paper.topics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join('');
-  const analysisBody = paper.analysis.replace(/^#\s+.*(?:\r?\n)+/, '');
+  const usePrivateFigures = paper.translation && privateFigureRoot && paper.translation.localFigures !== false;
+  if (usePrivateFigures) await cp(privateFigureRoot, path.join(paperOutput, 'files', 'figures'), { recursive: true });
+  const analysisBody = stripTitle(paper.analysis);
+  const articleHtml = paper.translation ? renderTranslation(analysisBody, { privateFigures: usePrivateFigures, pdfUrl: paper.translation.pdfUrl, foldedSections: paper.translation.foldedSections }) : marked.parse(analysisBody);
+  const paperPath = `papers/${paper.slug}/`;
+  const projectLink = paper.projectUrl ? `<p><a href="${escapeHtml(paper.projectUrl)}">作者项目页与演示</a></p>` : '';
   const page = layout({
     title: `${paper.titleZh} · ${config.title}`,
     description: paper.summary,
     canonical: absoluteUrl(`papers/${paper.slug}/`),
+    extraHead: paper.translation ? `<link rel="stylesheet" href="${url('assets/katex/katex.min.css')}">` : '',
     body: `
     <main>
-      <section class="paper-hero">
+      <section class="paper-hero${paper.readingSections ? ' study-hero' : ''}">
         <div class="shell">
           <div class="paper-kicker">${escapeHtml(paper.venue)} · ${escapeHtml(paper.publishedAt)}</div>
           <h1>${escapeHtml(paper.titleZh)}</h1>
           <p class="paper-summary">${escapeHtml(paper.summary)}</p>
+          ${paper.authors.length ? `<p class="study-authors">${paper.authors.map(escapeHtml).join('、')}</p>` : ''}
           <div class="meta-row">
-            <span>DOI：<a href="https://doi.org/${escapeHtml(paper.doi)}">${escapeHtml(paper.doi)}</a></span>
-            <span>状态：${escapeHtml(paper.status)}</span>
+            ${paper.doi ? `<span>DOI：<a href="https://doi.org/${escapeHtml(paper.doi)}">${escapeHtml(paper.doi)}</a></span>` : ''}
+            <span>${escapeHtml(paper.status)}</span>
           </div>
         </div>
       </section>
-      <section class="section">
+      ${chapterNav(paper, 'reading')}
+      <section class="section${paper.readingSections ? ' study-section' : ''}">
         <div class="shell paper-layout">
-          <article class="prose">${marked.parse(analysisBody)}</article>
+          <article class="prose">${articleHtml}${paper.application ? `<a class="study-next" href="application/">下一页：${escapeHtml(paper.application.title)}</a>` : ''}</article>
           <aside class="side-panel">
+            ${contents(paper.readingSections)}
             <h2>主题</h2>
             <ul>${topics}</ul>
-            <h2 style="margin-top:24px">材料下载</h2>
-            ${downloads}
+            ${paper.downloads.length || !paper.projectUrl ? `<h2 class="side-heading">材料下载</h2>${downloads}` : ''}
             <p class="rights-note">${escapeHtml(paper.rightsNote)}</p>
-            <a class="button secondary" href="${escapeHtml(paper.officialUrl)}">期刊官方页</a>
+            <a class="button secondary" href="${escapeHtml(paper.officialUrl)}">阅读原文</a>
+            ${projectLink}
           </aside>
         </div>
       </section>
-      <section class="section" id="videos">
+      ${paper.videos.length || !paper.projectUrl ? `<section class="section" id="videos">
         <div class="shell">
           <div class="section-head"><h2>补充视频</h2></div>
           ${videos}
         </div>
-      </section>
+      </section>` : ''}
       <section class="section">
         <div class="shell question-box">
           <h2>对这篇论文有问题或意见？</h2>
@@ -182,6 +249,34 @@ for (const paper of papers) {
     </main>`,
   });
   await writeFile(path.join(paperOutput, 'index.html'), page, 'utf8');
+
+  if (paper.application) {
+    const app = paper.application;
+    const application = layout({
+      title: `${app.title} · ${config.title}`,
+      description: app.summary,
+      canonical: absoluteUrl(`${paperPath}application/`),
+      body: `<main>
+        <section class="paper-hero study-hero study-hero-app">
+          <div class="shell">
+            <div class="paper-kicker">课题应用 · ${escapeHtml(paper.title.split(':')[0])}</div>
+            <h1>${escapeHtml(app.title)}</h1>
+            <p class="paper-summary">${escapeHtml(app.summary)}</p>
+            <div class="meta-row"><span>平面仿真</span><span>任务分配</span><span>可微动力学</span></div>
+          </div>
+        </section>
+        ${chapterNav(paper, 'application')}
+        <section class="section study-section">
+          <div class="shell paper-layout">
+            <article class="prose">${marked.parse(stripTitle(paper.applicationBody))}<a class="study-next" href="../">返回论文精读</a></article>
+            <aside class="side-panel">${contents(app.sections)}<p><a href="${escapeHtml(paper.officialUrl)}">SuperMimic 原文</a></p></aside>
+          </div>
+        </section>
+      </main>`,
+    });
+    await mkdir(path.join(paperOutput, 'application'), { recursive: true });
+    await writeFile(path.join(paperOutput, 'application', 'index.html'), application, 'utf8');
+  }
 }
 
 await writeFile(path.join(distRoot, 'build-meta.json'), JSON.stringify({ owner, repo, base, paperCount: papers.length }, null, 2), 'utf8');

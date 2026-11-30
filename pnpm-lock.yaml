@@ -8,11 +8,22 @@ importers:
 
   .:
     devDependencies:
+      katex:
+        specifier: 0.16.33
+        version: 0.16.33
       marked:
         specifier: ^18.0.11
         version: 18.0.11
 
 packages:
+
+  commander@8.3.0:
+    resolution: {integrity: sha512-OkTL9umf+He2DZkUq8f8J9of7yL6RJKI24dVITBmNfZBmri9zYZQrKkuXiKhyfPSu8tUhnVBB1iKXevvnlR4Ww==}
+    engines: {node: '>= 12'}
+
+  katex@0.16.33:
+    resolution: {integrity: sha512-q3N5u+1sY9Bu7T4nlXoiRBXWfwSefNGoKeOwekV+gw0cAXQlz2Ww6BLcmBxVDeXBMUDQv6fK5bcNaJLxob3ZQA==}
+    hasBin: true
 
   marked@18.0.11:
     resolution: {integrity: sha512-HnslJfsZkRPBDJRHvVtAaWlZHEpSu7u8LgQuJCELjRKuWR+hpq4A7sLq3p8HaI9ypVoXDXxV34CsQJEe1+J5Aw==}
@@ -20,5 +31,11 @@ packages:
     hasBin: true
 
 snapshots:
+
+  commander@8.3.0: {}
+
+  katex@0.16.33:
+    dependencies:
+      commander: 8.3.0
 
   marked@18.0.11: {}

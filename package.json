@@ -10,6 +10,7 @@
     "dev": "node tools/serve.mjs"
   },
   "devDependencies": {
+    "katex": "0.16.33",
     "marked": "^18.0.11"
   }
 }

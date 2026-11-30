@@ -23,6 +23,8 @@ papers/<slug>/
    └─ figures/
 ```
 
+如果笔记需要单列课题应用，可以在 `paper.json` 中加入 `application`（含 `title`、`summary` 和可选的 `sections`），并创建 `analysis/application.zh.md`。构建后会生成论文目录下的 `application/` 页面，两页之间会出现章节导航。`readingSections` 和 `application.sections` 的键须对应各自正文中标题的 `id`，供目录链接定位。两页共用 `publish/` 中的资源；应用页引用资源时使用 `../files/`。
+
 ## 2. 内容写作标准
 
 每篇中文分析至少包含：

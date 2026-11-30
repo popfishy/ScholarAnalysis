@@ -2,6 +2,13 @@
 
 一个面向长期维护的论文解析与 GitHub Pages 发布项目。每篇重要论文都有独立目录，原论文、补充材料、视频、数据、分析稿和公开网页资源彼此分区。
 
+## 在线论文目录
+
+**[打开 ScholarAnalysis 论文目录](https://popfishy.github.io/ScholarAnalysis/)**
+
+- [SuperMimic：用一个可微世界模型扩展人形机器人全身控制](https://popfishy.github.io/ScholarAnalysis/papers/2026-SuperMimic/)
+- [多飞行机器人协同实现缆绳悬吊载荷的安全敏捷运输](https://popfishy.github.io/ScholarAnalysis/papers/2025-Safe-and-Agile-Cable-Suspended-Transportation/)
+
 ## 项目来源
 
 本项目经原作者授权，基于 [Lijinzh/ScholarAnalysis](https://github.com/Lijinzh/ScholarAnalysis) 改编。感谢原作者提供项目框架。

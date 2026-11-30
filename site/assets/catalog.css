@@ -1,0 +1,170 @@
+.catalog {
+  --catalog-cover: #122e3d;
+  --catalog-ink: #182f3a;
+  --catalog-muted: #49616b;
+  --catalog-line: #c9dce1;
+  --catalog-wash: #edf6f7;
+  --catalog-accent: #08616a;
+  color: var(--catalog-ink);
+}
+
+.catalog [hidden] { display: none !important; }
+.catalog :focus-visible { outline-color: #247186; }
+
+.catalog-cover {
+  color: #f5fbfc;
+  background: var(--catalog-cover);
+}
+
+.catalog-cover-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  padding-block: clamp(2.4rem, 7vw, 5.5rem);
+}
+
+.catalog-cover h1 {
+  max-width: none;
+  margin: 0;
+  font: 700 clamp(2.25rem, 1.35rem + 3.3vw, 4.35rem)/1.18 "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  letter-spacing: .015em;
+  text-wrap: balance;
+}
+
+.catalog-cover p {
+  margin: .9rem 0 1.35rem;
+  color: #c5dde4;
+  font-size: clamp(1rem, .92rem + .4vw, 1.2rem);
+  max-width: 55ch;
+}
+
+.catalog-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 44px;
+  padding-inline: .85rem;
+  border: 1px solid #77afb9;
+  border-radius: .25rem;
+  color: #ebfbfc;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.catalog-jump:hover { background: #214757; }
+.catalog-jump:focus-visible { outline-color: #9fdfeb; }
+.catalog-cover-mark {
+  display: block;
+  width: clamp(9.5rem, 23vw, 16.25rem);
+  height: auto;
+  color: #91c5cc;
+}
+
+.catalog-index {
+  padding-block: clamp(2rem, 5vw, 4rem) .5rem;
+  scroll-margin-top: 5.25rem;
+}
+
+.catalog-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-bottom: .9rem;
+}
+
+.catalog-index-head h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.15rem); }
+.catalog-index-head p { margin: 0; color: var(--catalog-muted); font-variant-numeric: tabular-nums; }
+
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .65rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: .9rem 1rem 1rem;
+  background: var(--catalog-wash);
+  border-left: 3px solid #74aeb7;
+}
+
+.catalog-keyword { flex: 1 1 16rem; min-width: 0; }
+.catalog-controls label { display: block; margin-bottom: .25rem; font-weight: 700; }
+.catalog-controls :is(input, select, button) {
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: .65rem;
+  border: 1px solid #77949f;
+  border-radius: .25rem;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.catalog-controls input { width: 100%; min-width: 0; }
+.catalog-controls input::placeholder { color: var(--catalog-muted); opacity: 1; }
+.catalog-controls button { color: var(--catalog-accent); cursor: pointer; font-weight: 700; }
+.catalog-controls button:hover { background: #dceff1; }
+
+.catalog-list,
+.catalog-topics { margin: 0; padding: 0; list-style: none; }
+.catalog-list { border-top: 1px solid var(--catalog-line); }
+.catalog-list:empty { border: 0; }
+
+.catalog-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 13rem);
+  gap: 1rem clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  padding-block: 1.55rem;
+  border-bottom: 1px solid var(--catalog-line);
+  overflow-wrap: anywhere;
+}
+
+.catalog-entry h3 { margin: 0; font-size: clamp(1.2rem, 1rem + .8vw, 1.65rem); line-height: 1.32; letter-spacing: 0; }
+.catalog-entry h3 a { color: var(--catalog-accent); text-decoration-line: underline; text-decoration-thickness: .06em; }
+.catalog-entry h3 a:hover { text-decoration-thickness: .11em; }
+.catalog-entry-original {
+  display: block;
+  margin-top: .45rem;
+  color: var(--catalog-muted);
+  font: 400 1rem/1.45 Georgia, serif;
+}
+.catalog-entry-main > p { margin: .65rem 0 0; max-width: 70ch; }
+
+.catalog-entry-meta {
+  display: grid;
+  gap: .2rem .75rem;
+  margin: 0;
+  padding-inline-start: .8rem;
+  border-inline-start: 1px solid var(--catalog-line);
+  color: var(--catalog-muted);
+  font-size: .95rem;
+}
+.catalog-entry-year { color: var(--catalog-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.catalog-topics { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .85rem; }
+.catalog-topics li { padding: .07rem .5rem; border: 1px solid var(--catalog-line); border-radius: .25rem; color: #34565e; background: var(--catalog-wash); font-size: .85rem; }
+.catalog-empty { margin: 1rem 0 0; padding: 1rem; background: var(--catalog-wash); color: var(--catalog-muted); }
+.catalog-empty p { margin: 0; }
+
+.catalog-entry:has(.catalog-entry-cover) { grid-template-columns: clamp(8rem, 18vw, 14rem) minmax(0, 1fr) minmax(8rem, 13rem); }
+.catalog-entry-cover { width: 100%; height: auto; border-radius: .4rem; }
+.catalog-entry h3 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.9rem); }
+.catalog-entry-original, .catalog-entry-meta { font-size: 1.06rem; }
+.catalog-entry-main > p { font-size: 1.12rem; }
+.catalog-topics li { font-size: .96rem; }
+@media (max-width: 820px) {
+  .catalog-entry:has(.catalog-entry-cover) { grid-template-columns: clamp(4.5rem, 21vw, 8rem) minmax(0, 1fr); }
+  .catalog-entry:has(.catalog-entry-cover) .catalog-entry-cover { grid-column: 1; grid-row: 1 / span 2; }
+  .catalog-entry:has(.catalog-entry-cover) .catalog-entry-main { grid-column: 2; }
+  .catalog-entry:has(.catalog-entry-cover) .catalog-entry-meta { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 640px) {
+  .catalog-cover-inner { grid-template-columns: 1fr; }
+  .catalog-cover-mark { display: none; }
+  .catalog-entry { grid-template-columns: 1fr; }
+  .catalog-entry-meta { display: flex; flex-wrap: wrap; grid-row: 1; }
+  .catalog-keyword { flex-basis: 100%; }
+}
