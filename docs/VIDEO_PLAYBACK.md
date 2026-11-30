@@ -24,7 +24,7 @@ ffmpeg -i input.mov `
 
 ```json
 {
-  "title": "Movie S1：液态金属逻辑模块切换",
+  "title": "Movie S1：实验演示",
   "src": "media/movie-s1.mp4",
   "poster": "figures/movie-s1-poster.webp",
   "caption": "论文补充视频 S1。",

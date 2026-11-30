@@ -8,7 +8,7 @@ body:
     id: paper
     attributes:
       label: 论文 slug
-      placeholder: 2026-liang-adx0715
+      placeholder: 2026-Example-Paper-Title
     validations:
       required: true
   - type: textarea

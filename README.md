@@ -2,11 +2,13 @@
 
 一个面向长期维护的论文解析与 GitHub Pages 发布项目。每篇重要论文都有独立目录，原论文、补充材料、视频、数据、分析稿和公开网页资源彼此分区。
 
-## 当前论文投递目录
+## 项目来源
 
-请把这篇液态金属自适应瞳孔论文的材料拖入：
+本项目经原作者授权，基于 [Lijinzh/ScholarAnalysis](https://github.com/Lijinzh/ScholarAnalysis) 改编。感谢原作者提供项目框架。
 
-`papers/2026-Bioinspired-adaptive-pupil-reflex-based-on-liquid-metal-shape-shifters-for-machine-vision/inbox/`
+## 论文材料投递
+
+先用下方命令创建一篇论文的目录，再把材料放入该论文的 `papers/<slug>/inbox/`：
 
 - `01-main-paper/`：论文正文 PDF
 - `02-supplementary/`：补充 PDF、附录、说明文档
@@ -19,8 +21,7 @@
 ## 常用命令
 
 ```powershell
-pnpm install
-pnpm build
+pnpm install --frozen-lockfile
 pnpm verify
 pnpm dev
 ```
@@ -28,7 +29,7 @@ pnpm dev
 新建下一篇论文：
 
 ```powershell
-pnpm new-paper -- 2026-Full-paper-title
+node tools/new-paper.mjs 2026-Full-paper-title
 ```
 
 完整规范见 [docs/PROJECT_STANDARD.md](docs/PROJECT_STANDARD.md)，视频要求见 [docs/VIDEO_PLAYBACK.md](docs/VIDEO_PLAYBACK.md)。

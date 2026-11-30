@@ -2,7 +2,7 @@
 
 ## 1. 一篇论文一个目录
 
-每篇重要论文使用“年份 + 论文题目”的稳定目录名，例如 `2026-Bioinspired-adaptive-pupil-reflex-based-on-liquid-metal-shape-shifters-for-machine-vision`。作者姓可以放在年份后，但目录名必须包含足以辨认的论文题目。目录内同时保存元数据、分析稿、原始材料投递箱和经审核的网页公开资源。
+每篇重要论文使用“年份 + 论文题目”的稳定目录名，例如 `2026-Example-Paper-Title`。作者姓可以放在年份后，但目录名必须包含足以辨认的论文题目。目录内同时保存元数据、分析稿、原始材料投递箱和经审核的网页公开资源。
 
 ```text
 papers/<slug>/

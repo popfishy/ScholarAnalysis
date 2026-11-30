@@ -57,7 +57,7 @@ const layout = ({ title, description, body, canonical, extraHead = '' }) => `<!d
 <body>
   <header class="site-header">
     <div class="shell nav">
-      <a class="brand" href="${url('')}">Scholar<span>Analysis</span></a>
+      <a class="brand" href="${url('')}">${escapeHtml(config.title)}</a>
       <nav class="nav-links" aria-label="主导航">
         <a href="${url('')}">论文汇总</a>
         <a href="https://github.com/${owner}/${repo}/issues">提问与讨论</a>
@@ -88,16 +88,10 @@ const home = layout({
   body: `
   <main>
     <section class="hero">
-      <div class="shell hero-grid">
-        <div>
-          <h1>把论文读成可以动手验证的工程知识</h1>
-          <p>${escapeHtml(config.description)} 每篇论文都有独立材料目录、中文技术拆解、经授权的材料入口和 GitHub Issue 讨论入口。</p>
-          <a class="button" href="#papers">浏览论文</a>
-        </div>
-        <figure class="hero-visual">
-          <img src="${url('assets/hero-liquid-metal-eye.webp')}" alt="仿生人工视网膜、液态金属瞳孔和相机组成的科研概念装置">
-          <figcaption>GPT Image 2 科研概念示意图</figcaption>
-        </figure>
+      <div class="shell">
+        <h1>${escapeHtml(config.titleZh)}</h1>
+        <p>${escapeHtml(config.description)} 每篇论文都有独立材料目录、中文技术拆解、经授权的材料入口和 GitHub Issue 讨论入口。</p>
+        <a class="button" href="#papers">浏览论文</a>
       </div>
     </section>
     <section class="section" id="papers">
@@ -106,7 +100,7 @@ const home = layout({
           <h2>论文汇总</h2>
           <span>${papers.length} 篇</span>
         </div>
-        <div class="paper-list">${cards}</div>
+        ${papers.length ? `<div class="paper-list">${cards}</div>` : '<p class="empty-state">暂无论文笔记。</p>'}
       </div>
     </section>
   </main>`,
@@ -180,7 +174,7 @@ for (const paper of papers) {
           <h2>对这篇论文有问题或意见？</h2>
           <p>写下问题后，会打开一个已经预填论文信息和页面地址的 GitHub Issue。你确认后再提交。</p>
           <form data-issue-form data-owner="${escapeHtml(owner)}" data-repo="${escapeHtml(repo)}" data-paper="${escapeHtml(paper.slug)}" data-title="${escapeHtml(paper.titleZh)}">
-            <textarea aria-label="问题或建议" placeholder="例如：这里的液态金属为什么会随光强变化？控制回路的阈值在哪里？"></textarea>
+            <textarea aria-label="问题或建议" placeholder="例如：图 3 的对照实验支持了什么结论？"></textarea>
             <button class="button" type="submit">在 GitHub Issue 中继续</button>
           </form>
         </div>
