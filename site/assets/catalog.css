@@ -27,7 +27,7 @@
 .catalog-cover h1 {
   max-width: none;
   margin: 0;
-  font: 700 clamp(2.25rem, 1.35rem + 3.3vw, 4.35rem)/1.18 "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+  font: 700 clamp(2rem, 1.3rem + 2.5vw, 3.65rem)/1.18 "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
   letter-spacing: .015em;
   text-wrap: balance;
 }
@@ -35,7 +35,7 @@
 .catalog-cover p {
   margin: .9rem 0 1.35rem;
   color: #c5dde4;
-  font-size: clamp(1rem, .92rem + .4vw, 1.2rem);
+  font-size: 1rem;
   max-width: 55ch;
 }
 
@@ -151,10 +151,6 @@
 
 .catalog-entry:has(.catalog-entry-cover) { grid-template-columns: clamp(8rem, 18vw, 14rem) minmax(0, 1fr) minmax(8rem, 13rem); }
 .catalog-entry-cover { width: 100%; height: auto; border-radius: .4rem; }
-.catalog-entry h3 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.9rem); }
-.catalog-entry-original, .catalog-entry-meta { font-size: 1.06rem; }
-.catalog-entry-main > p { font-size: 1.12rem; }
-.catalog-topics li { font-size: .96rem; }
 @media (max-width: 820px) {
   .catalog-entry:has(.catalog-entry-cover) { grid-template-columns: clamp(4.5rem, 21vw, 8rem) minmax(0, 1fr); }
   .catalog-entry:has(.catalog-entry-cover) .catalog-entry-cover { grid-column: 1; grid-row: 1 / span 2; }
