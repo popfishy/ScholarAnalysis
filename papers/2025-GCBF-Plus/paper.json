@@ -1,0 +1,21 @@
+{
+  "slug": "2025-GCBF-Plus",
+  "title": "GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multiagent Control",
+  "titleZh": "GCBF+：用于分布式多智能体安全控制的神经图控制障碍函数框架",
+  "authors": ["Songyuan Zhang", "Oswin So", "Kunal Garg", "Chuchu Fan"],
+  "year": 2025,
+  "venue": "IEEE Transactions on Robotics",
+  "publishedAt": "2025",
+  "doi": "10.1109/TRO.2025.3530348",
+  "status": "正式发表 · 第 41 卷，1533–1552 页",
+  "summary": "GCBF+ 用图控制障碍函数描述局部邻域中的安全条件，并用图神经网络联合学习候选安全证书和分布式控制策略。",
+  "topics": ["图控制障碍函数", "图神经网络", "分布式安全控制"],
+  "officialUrl": "https://arxiv.org/abs/2401.14554v1",
+  "projectUrl": "https://mit-realm.github.io/gcbfplus-website/",
+  "rightsNote": "中文译文及插图依据 arXiv v1；DOI 指向期刊正式版。",
+  "cover": {"src": "figures/original-1.webp", "alt": "原文图 1：八架 Crazyflie 交换位置与局部 GCBF 可视化"},
+  "translation": {"pdfUrl": "https://arxiv.org/pdf/2401.14554v1", "embedFigures": true, "localFigures": false, "foldedSections": {"intro": "背景、贡献与相关工作", "implementation": "超参数和基线方法", "results": "规模、障碍物及超参数实验", "hardware": "软硬件架构与实验结果", "references": "原文参考文献", "appendix-a": "注 1 的证明", "appendix-b": "定理 1 的完整证明", "appendix-c": "五种实验环境", "bios": "作者简介"}},
+  "downloads": [],
+  "videos": [],
+  "readingSections": {"abstract": "摘要", "problem": "II 问题表述", "theory": "III 图控制障碍函数", "certificate": "III-B GCBF 与安全定理", "method": "IV GCBF+ 训练框架", "gnn": "IV-A 图神经网络", "loss": "IV-B 损失函数", "labels": "IV-C 数据采集与标注", "implementation": "V 实现细节", "results": "VI 数值实验", "hardware": "VII 硬件实验", "conclusion": "VIII 结论", "appendix-b": "附录 B 定理证明", "references": "参考文献"}
+}
