@@ -7,11 +7,10 @@
 **[打开 ScholarAnalysis 论文目录](https://popfishy.github.io/ScholarAnalysis/)**
 
 - [SuperMimic：用一个可微世界模型扩展人形机器人全身控制](https://popfishy.github.io/ScholarAnalysis/papers/2026-SuperMimic/)
+- [基于感觉运动策略的精确高动态飞行机动](https://popfishy.github.io/ScholarAnalysis/papers/2026-Precise-Aggressive-Aerial-Maneuvers/)
 - [多飞行机器人协同实现缆绳悬吊载荷的安全敏捷运输](https://popfishy.github.io/ScholarAnalysis/papers/2025-Safe-and-Agile-Cable-Suspended-Transportation/)
-
-## 论文资料索引
-
-- Wu 等（2026），[《基于感觉运动策略的精确高动态飞行机动》译读入口](https://popfishy.github.io/ScholarAnalysis/papers/2026-Precise-Aggressive-Aerial-Maneuvers/translation/)，*Science Robotics* 11(115), eaeb0180。[期刊原文与补充材料](https://doi.org/10.1126/scirobotics.aeb0180) · [数据与代码](https://zenodo.org/records/20046846)。
+- [GCBF+：用于分布式多智能体安全控制的神经图控制障碍函数框架](https://popfishy.github.io/ScholarAnalysis/papers/2025-GCBF-Plus/)
+- [机器人中的安全学习：从基于学习的控制到安全强化学习](https://popfishy.github.io/ScholarAnalysis/papers/2021-Safe-Learning-in-Robotics/)
 
 ## 项目来源
 
