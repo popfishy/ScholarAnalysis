@@ -12,6 +12,7 @@
   "summary": "Wu 等研究了四旋翼如何借助机载视觉与本体感知穿越狭窄开口。中文译稿依据 2026 年 6 月 17 日勘误版。",
   "topics": ["四旋翼", "感觉运动策略", "强化学习"],
   "officialUrl": "https://www.science.org/doi/10.1126/scirobotics.aeb0180",
+  "preprintUrl": "https://arxiv.org/abs/2604.05828v2",
   "downloads": [],
   "videos": [],
   "localTranslation": {

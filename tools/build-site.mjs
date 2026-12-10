@@ -97,7 +97,7 @@ const years = [...new Set(papers.map((paper) => paper.year).filter(Boolean).map(
   .sort((a, b) => Number(b) - Number(a));
 
 const paperEntry = (paper) => paper.reading !== false ? url(`papers/${paper.slug}/`)
-  : paper.localBody ? url(`papers/${paper.slug}/translation/`) : paper.officialUrl;
+  : paper.localTranslation ? url(`papers/${paper.slug}/translation/`) : paper.officialUrl;
 const cards = papers.map((paper) => `
   <li class="catalog-entry" data-catalog-entry data-year="${escapeHtml(paper.year ?? '')}">
     ${paper.cover ? `<img class="catalog-entry-cover" src="${escapeHtml(privateFigureRoot && paper.cover.privateSrc ? url(`papers/${paper.slug}/files/${paper.cover.privateSrc}`) : (paper.cover.sourceUrl ?? url(`papers/${paper.slug}/files/${paper.cover.src}`)))}" alt="${escapeHtml(paper.cover.alt)}" width="320" height="200" loading="lazy">` : ''}
@@ -110,7 +110,7 @@ const cards = papers.map((paper) => `
     <p class="catalog-entry-meta">
       <span class="catalog-entry-year">${escapeHtml(paper.year ?? '')}年</span>
       <span>${escapeHtml(paper.venue)}</span>
-      ${paper.reading === false ? `<span>${paper.localBody ? '中文全文译读（本地）' : '期刊原文'}</span>` : paper.status ? `<span>${escapeHtml(paper.status)}</span>` : ''}
+      ${paper.reading === false ? `<span>${paper.localBody ? '中文全文译读（本地）' : paper.localTranslation ? '中文译读入口' : '期刊原文'}</span>` : paper.status ? `<span>${escapeHtml(paper.status)}</span>` : ''}
     </p>
   </li>`).join('');
 
@@ -266,6 +266,29 @@ for (const paper of papers) {
     </main>`,
   });
   await writeFile(path.join(paperOutput, 'index.html'), page, 'utf8');
+  }
+
+  if (paper.reading === false && paper.localTranslation && !paper.localBody) {
+    const sectionOutput = path.join(paperOutput, 'translation');
+    await mkdir(sectionOutput, { recursive: true });
+    const translationTitle = `${paper.titleZh}｜中文译读`;
+    await writeFile(path.join(sectionOutput, 'index.html'), layout({
+      title: `${translationTitle} · ${config.title}`,
+      description: paper.summary,
+      canonical: absoluteUrl(`${paperPath}translation/`),
+      body: `<main>
+        <section class="paper-hero study-hero study-hero-app">
+          <div class="shell"><div class="paper-kicker">${escapeHtml(paper.venue)}</div><h1>${escapeHtml(translationTitle)}</h1><p class="paper-summary">${escapeHtml(paper.summary)}</p></div>
+        </section>
+        <section class="section study-section"><div class="shell">
+          <article class="prose">
+            <h2>中文全文的阅读方式</h2>
+            <p>中文全文与论文原图仅在有相应资料的本地学习版提供；本页不托管译稿或原图。</p>
+            <p><a class="button secondary" href="${escapeHtml(paper.officialUrl)}">阅读期刊原文</a>${paper.preprintUrl ? ` <a class="button secondary" href="${escapeHtml(paper.preprintUrl)}">阅读开放预印本</a>` : ''}</p>
+          </article>
+        </div></section>
+      </main>`,
+    }), 'utf8');
   }
 
   if (paper.localBody) {
