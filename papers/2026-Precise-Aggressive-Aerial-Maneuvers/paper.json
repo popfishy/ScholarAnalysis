@@ -1,0 +1,32 @@
+{
+  "slug": "2026-Precise-Aggressive-Aerial-Maneuvers",
+  "title": "Precise aggressive aerial maneuvers with sensorimotor policies",
+  "titleZh": "基于感觉运动策略的精确高动态飞行机动",
+  "authors": ["Tianyue Wu", "Guangtong Xu", "Zihan Wang", "Junxiao Lin", "Tianyang Chen", "Yuze Wu", "Zhichao Han", "Zhiyang Liu", "Fei Gao"],
+  "year": 2026,
+  "venue": "Science Robotics 11(115), eaeb0180",
+  "publishedAt": "2026-06-10",
+  "doi": "10.1126/scirobotics.aeb0180",
+  "reading": false,
+  "status": "中文全文译读（本地）",
+  "summary": "Wu 等研究了四旋翼如何借助机载视觉与本体感知穿越狭窄开口。中文译稿依据 2026 年 6 月 17 日勘误版。",
+  "topics": ["四旋翼", "感觉运动策略", "强化学习"],
+  "officialUrl": "https://www.science.org/doi/10.1126/scirobotics.aeb0180",
+  "downloads": [],
+  "videos": [],
+  "localTranslation": {
+    "title": "基于感觉运动策略的精确高动态飞行机动",
+    "summary": "中文全文译读，保留论文原图 1–8、公式与参考文献编号。依据 2026 年 6 月 17 日勘误版。",
+    "sections": {
+      "abstract": "摘要",
+      "introduction": "引言",
+      "results": "结果",
+      "discussion": "讨论",
+      "methods": "材料与方法",
+      "supplements": "补充材料",
+      "references": "参考文献与注释",
+      "acknowledgments": "致谢",
+      "correction": "勘误"
+    }
+  }
+}

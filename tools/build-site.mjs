@@ -110,7 +110,7 @@ const cards = papers.map((paper) => `
     <p class="catalog-entry-meta">
       <span class="catalog-entry-year">${escapeHtml(paper.year ?? '')}年</span>
       <span>${escapeHtml(paper.venue)}</span>
-      ${paper.status ? `<span>${escapeHtml(paper.status)}</span>` : ''}
+      ${paper.reading === false ? `<span>${paper.localBody ? '中文全文译读（本地）' : '期刊原文'}</span>` : paper.status ? `<span>${escapeHtml(paper.status)}</span>` : ''}
     </p>
   </li>`).join('');
 
