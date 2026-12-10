@@ -9,6 +9,10 @@
 - [SuperMimic：用一个可微世界模型扩展人形机器人全身控制](https://popfishy.github.io/ScholarAnalysis/papers/2026-SuperMimic/)
 - [多飞行机器人协同实现缆绳悬吊载荷的安全敏捷运输](https://popfishy.github.io/ScholarAnalysis/papers/2025-Safe-and-Agile-Cable-Suspended-Transportation/)
 
+## 论文资料索引
+
+- Wu 等（2026），[《基于感觉运动策略的精确高动态飞行机动》期刊原文与补充材料](https://doi.org/10.1126/scirobotics.aeb0180)，*Science Robotics* 11(115), eaeb0180。[数据与代码](https://zenodo.org/records/20046846)。
+
 ## 项目来源
 
 本项目经原作者授权，基于 [Lijinzh/ScholarAnalysis](https://github.com/Lijinzh/ScholarAnalysis) 改编。感谢原作者提供项目框架。
