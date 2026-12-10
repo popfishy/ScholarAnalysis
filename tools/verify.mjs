@@ -7,7 +7,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const result = spawnSync(process.execPath, [path.join(root, 'tools', 'build-site.mjs')], { cwd: root, stdio: 'inherit' });
 if (result.status !== 0) process.exit(result.status || 1);
 
-const dist = path.join(root, 'dist');
+const local = process.env.SCHOLAR_LOCAL_TRANSLATIONS === '1';
+const dist = path.join(root, local ? 'tmp/dist-local' : 'dist');
 const meta = JSON.parse(await readFile(path.join(dist, 'build-meta.json'), 'utf8'));
 const errors = [];
 const warnings = [];

@@ -5,7 +5,8 @@ import { readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dist = path.join(root, 'dist');
+const local = process.env.SCHOLAR_LOCAL_TRANSLATIONS === '1';
+const dist = path.join(root, local ? 'tmp/dist-local' : 'dist');
 const meta = JSON.parse(await readFile(path.join(dist, 'build-meta.json'), 'utf8'));
 const port = Number(process.env.PORT || 4173);
 const mime = {

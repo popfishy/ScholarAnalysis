@@ -6,7 +6,8 @@ import { renderTranslation } from './render-paper.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const papersRoot = path.join(root, 'papers');
-const distRoot = path.join(root, 'dist');
+const includeLocalTranslations = process.env.SCHOLAR_LOCAL_TRANSLATIONS === '1';
+const distRoot = path.join(root, includeLocalTranslations ? 'tmp/dist-local' : 'dist');
 const config = JSON.parse(await readFile(path.join(root, 'site.config.json'), 'utf8'));
 const privateFigureRoot = process.env.SCHOLAR_PRIVATE_FIGURES;
 const katexDist = path.join(root, 'node_modules', 'katex', 'dist');
@@ -37,18 +38,26 @@ const papers = [];
 for (const entry of entries.filter((item) => item.isDirectory())) {
   const paperRoot = path.join(papersRoot, entry.name);
   const metadata = JSON.parse(await readFile(path.join(paperRoot, 'paper.json'), 'utf8'));
-  const analysis = await readFile(path.join(paperRoot, 'analysis', 'analysis.zh.md'), 'utf8');
+  const analysis = metadata.reading === false ? '' : await readFile(path.join(paperRoot, 'analysis', 'analysis.zh.md'), 'utf8');
   if (metadata.slug !== entry.name) {
     throw new Error(`paper.json slug mismatch: ${entry.name}`);
   }
   const applicationBody = metadata.application
     ? await readFile(path.join(paperRoot, 'analysis', 'application.zh.md'), 'utf8')
     : '';
-  papers.push({ ...metadata, analysis, applicationBody, paperRoot });
+  const localRoot = path.join(paperRoot, 'inbox', '01-main-paper', 'translation');
+  const localBody = metadata.localTranslation && includeLocalTranslations
+    ? await readFile(path.join(localRoot, 'translation.zh.md'), 'utf8').catch((error) => {
+      if (error.code !== 'ENOENT') throw error;
+      console.warn(`Skipping local translation not present in this checkout: ${entry.name}`);
+      return '';
+    })
+    : '';
+  papers.push({ ...metadata, analysis, applicationBody, localBody, localRoot, paperRoot });
 }
 
 papers.sort((a, b) => String(b.publishedAt).localeCompare(String(a.publishedAt)));
-if (papers.some((paper) => paper.translation)) {
+if (papers.some((paper) => paper.translation || paper.localBody)) {
   const destination = path.join(distRoot, 'assets', 'katex');
   await mkdir(destination, { recursive: true });
   await cp(path.join(katexDist, 'katex.min.css'), path.join(destination, 'katex.min.css'));
@@ -87,11 +96,13 @@ const layout = ({ title, description, body, canonical, extraHead = '' }) => `<!d
 const years = [...new Set(papers.map((paper) => paper.year).filter(Boolean).map(String))]
   .sort((a, b) => Number(b) - Number(a));
 
+const paperEntry = (paper) => paper.reading !== false ? url(`papers/${paper.slug}/`)
+  : paper.localBody ? url(`papers/${paper.slug}/translation/`) : paper.officialUrl;
 const cards = papers.map((paper) => `
   <li class="catalog-entry" data-catalog-entry data-year="${escapeHtml(paper.year ?? '')}">
     ${paper.cover ? `<img class="catalog-entry-cover" src="${escapeHtml(privateFigureRoot && paper.cover.privateSrc ? url(`papers/${paper.slug}/files/${paper.cover.privateSrc}`) : (paper.cover.sourceUrl ?? url(`papers/${paper.slug}/files/${paper.cover.src}`)))}" alt="${escapeHtml(paper.cover.alt)}" width="320" height="200" loading="lazy">` : ''}
     <div class="catalog-entry-main">
-      <h3><a href="${escapeHtml(url(`papers/${paper.slug}/`))}">${escapeHtml(paper.titleZh)}${paper.title ? `
+      <h3><a href="${escapeHtml(paperEntry(paper))}">${escapeHtml(paper.titleZh)}${paper.title ? `
         <span class="catalog-entry-original" lang="en">${escapeHtml(paper.title)}</span>` : ''}</a></h3>
       <p>${escapeHtml(paper.summary)}</p>
       ${paper.topics?.length ? `<ul class="catalog-topics" role="list" aria-label="主题">${paper.topics.map((topic) => `<li>${escapeHtml(topic)}</li>`).join('')}</ul>` : ''}
@@ -157,9 +168,14 @@ await writeFile(path.join(distRoot, 'index.html'), home, 'utf8');
 
 const stripTitle = (markdown) => markdown.replace(/^#\s+.*(?:\r?\n)+/, '');
 const chapterNav = (paper, current) => {
-  if (!paper.application) return '';
   const overview = url(`papers/${paper.slug}/`);
-  const chapters = [['reading', '01', '论文精读', overview], ['application', '02', '课题应用', `${overview}application/`]];
+  const tabs = [
+    ...(paper.reading === false ? [] : [['reading', '论文精读', overview]]),
+    ...(paper.application ? [['application', '课题应用', `${overview}application/`]] : []),
+    ...(paper.localBody ? [['translation', '全文译读（本地）', `${overview}translation/`]] : []),
+  ];
+  if (tabs.length <= 1) return '';
+  const chapters = tabs.map(([key, label, href], i) => [key, String(i + 1).padStart(2, '0'), label, href]);
   return `<div class="shell"><nav class="chapter-nav" aria-label="笔记章节">${chapters.map(([key, number, label, href]) =>
     `<a href="${href}"${key === current ? ' aria-current="page"' : ''}><span>${number}</span>${label}</a>`).join('')}</nav></div>`;
 };
@@ -195,8 +211,9 @@ for (const paper of papers) {
   const analysisBody = stripTitle(paper.analysis);
   const articleHtml = paper.translation ? renderTranslation(analysisBody, { embeddedFigures: usePrivateFigures || paper.translation.embedFigures === true, pdfUrl: paper.translation.pdfUrl, foldedSections: paper.translation.foldedSections }) : marked.parse(analysisBody);
   const paperPath = `papers/${paper.slug}/`;
-  const projectLink = paper.projectUrl ? `<p><a href="${escapeHtml(paper.projectUrl)}">作者项目页与演示</a></p>` : '';
-  const page = layout({
+  const projectLink = paper.projectUrl ? `<p><a href="${escapeHtml(paper.projectUrl)}">${escapeHtml(paper.projectLinkLabel ?? '作者项目页与演示')}</a></p>` : '';
+  if (paper.reading !== false) {
+    const page = layout({
     title: `${paper.titleZh} · ${config.title}`,
     description: paper.summary,
     canonical: absoluteUrl(`papers/${paper.slug}/`),
@@ -249,6 +266,35 @@ for (const paper of papers) {
     </main>`,
   });
   await writeFile(path.join(paperOutput, 'index.html'), page, 'utf8');
+  }
+
+  if (paper.localBody) {
+    const pageInfo = paper.localTranslation;
+    const sectionOutput = path.join(paperOutput, 'translation');
+    await mkdir(sectionOutput, { recursive: true });
+    await cp(path.join(paper.localRoot, 'files'), path.join(sectionOutput, 'files'), { recursive: true });
+    const bodyHtml = renderTranslation(stripTitle(paper.localBody), {
+      embeddedFigures: true, foldedSections: { references: '原文书目与编号', ...(pageInfo.foldedSections ?? {}) },
+    });
+    await writeFile(path.join(sectionOutput, 'index.html'), layout({
+      title: `${pageInfo.title} · ${config.title}`,
+      description: pageInfo.summary,
+      canonical: paper.reading === false ? paper.officialUrl : absoluteUrl(paperPath),
+      extraHead: `<meta name="robots" content="noindex, noarchive"><link rel="stylesheet" href="${url('assets/katex/katex.min.css')}">`,
+      body: `<main>
+        <section class="paper-hero study-hero study-hero-app">
+          <div class="shell"><div class="paper-kicker">全文译读 · 本地学习版</div><h1>${escapeHtml(pageInfo.title)}</h1><p class="paper-summary">${escapeHtml(pageInfo.summary)}</p></div>
+        </section>
+        ${chapterNav(paper, 'translation')}
+        <section class="section study-section">
+          <div class="shell paper-layout">
+            <article class="prose local-translation">${bodyHtml}${paper.reading === false ? '' : '<a class="study-next" href="../">返回论文精读</a>'}</article>
+            <aside class="side-panel">${contents(pageInfo.sections)}<a class="button secondary" href="${escapeHtml(paper.officialUrl)}">阅读原文</a></aside>
+          </div>
+        </section>
+      </main>`,
+    }), 'utf8');
+  }
 
   if (paper.application) {
     const app = paper.application;
