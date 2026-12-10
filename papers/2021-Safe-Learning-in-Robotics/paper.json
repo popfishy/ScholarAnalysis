@@ -7,31 +7,32 @@
   "venue": "Annual Review of Control, Robotics, and Autonomous Systems（预印本）",
   "publishedAt": "2021-12-06",
   "doi": "10.1146/annurev-control-042920-020211",
-  "status": "已整理 · arXiv v2",
+  "status": "中文全文 · arXiv v2",
   "summary": "同一个‘安全’可以指惩罚违规、限制违规概率，也可以指执行中始终满足约束。这篇综述用统一框架比较控制与强化学习，并用倒立摆和四旋翼说明三类方法各自保护什么。",
   "topics": ["安全学习控制", "安全强化学习", "约束与安全认证"],
   "officialUrl": "https://arxiv.org/abs/2108.06266v2",
   "projectUrl": "https://github.com/utiasDSL/safe-control-gym",
   "projectLinkLabel": "基准代码：safe-control-gym",
-  "rightsNote": "公开目录只提供原文入口；原图和中文全文译稿仅随本地学习版提供。DOI 对应 2022 年期刊版，译稿依据 2021 年 arXiv v2。",
+  "rightsNote": "非官方中文译文和插图依据 arXiv v2（2021）。原图权利归各自权利人所有；DOI 指向 2022 年正式期刊版。",
+  "cover": {"src": "figures/original-1.webp", "alt": "原文图 1：模型驱动、数据驱动和混合方法的对比"},
+  "translation": {
+    "pdfUrl": "https://arxiv.org/pdf/2108.06266v2",
+    "embedFigures": true,
+    "localFigures": false,
+    "foldedSections": {"references": "156 条原文参考文献", "appendix-a": "分类说明、表 1 与原表对照"}
+  },
   "downloads": [],
   "videos": [],
-  "reading": false,
-  "localTranslation": {
-    "title": "机器人中的安全学习｜中文全文译读",
-    "summary": "依据指定 arXiv v2 PDF，保留原图、公式、引文和附录。本页仅用于本地学习。",
-    "sections": {
-      "abstract": "摘要",
-      "intro": "1 引言",
-      "background": "2 基础知识与背景",
-      "methods": "3 安全学习控制方法",
-      "benchmarks": "4 基准测试",
-      "discussion": "5 讨论与展望",
-      "acknowledgments": "致谢",
-      "references": "参考文献",
-      "appendix-a": "附录 A 文献汇总",
-      "appendix-b": "附录 B 修订历史"
-    },
-    "foldedSections": {"appendix-a": "分类说明、表 1 与原表对照"}
+  "readingSections": {
+    "abstract": "摘要",
+    "intro": "1 引言",
+    "background": "2 基础知识与背景",
+    "methods": "3 安全学习控制方法",
+    "benchmarks": "4 基准测试",
+    "discussion": "5 讨论与展望",
+    "acknowledgments": "致谢",
+    "references": "参考文献",
+    "appendix-a": "附录 A 文献汇总",
+    "appendix-b": "附录 B 修订历史"
   }
 }
